@@ -9,6 +9,14 @@ on:
       - 'package-lock.json'
       - 'capacitor.config.json'
       - '.github/workflows/android-apk.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'www/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'capacitor.config.json'
+      - '.github/workflows/android-apk.yml'
 permissions:
   contents: read
 jobs:
@@ -28,6 +36,18 @@ jobs:
           java-version: '21'
       - name: Install dependencies
         run: npm install
+      - name: Validate app JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path('www/index.html').read_text(encoding='utf-8')
+          scripts = re.findall(r'<script[^>]*>([\s\S]*?)</script>', html, re.I)
+          if not scripts:
+              raise SystemExit('No inline application script found')
+          Path('/tmp/scoobyd00-app.js').write_text('\n'.join(scripts), encoding='utf-8')
+          PY
+          node --check /tmp/scoobyd00-app.js
       - name: Add Android platform
         run: npx cap add android
       - name: Sync web assets
