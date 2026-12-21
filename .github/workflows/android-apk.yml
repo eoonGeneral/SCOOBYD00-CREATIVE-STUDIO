@@ -42,10 +42,10 @@ jobs:
           import re
           from pathlib import Path
           html = Path('www/index.html').read_text(encoding='utf-8')
-          scripts = re.findall(r'<script[^>]*>([\\s\\S]*?)</script>', html, re.I)
+          scripts = re.findall(r'<script[^>]*>([\s\S]*?)</script>', html, re.I)
           if not scripts:
               raise SystemExit('No inline application script found')
-          Path('/tmp/scoobyd00-app.js').write_text('\\n'.join(scripts), encoding='utf-8')
+          Path('/tmp/scoobyd00-app.js').write_text('\n'.join(scripts), encoding='utf-8')
           PY
           node --check /tmp/scoobyd00-app.js
       - name: Add Android platform
