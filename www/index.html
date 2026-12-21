@@ -48,7 +48,7 @@ function proEsc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 function proNodeHTML(b){let raw=b.html||markup(b);if(b.image){let tag=b.image.type.startsWith("video/")?'<video controls playsinline style="width:100%;max-height:420px"><source src="'+b.image.data+'" type="'+b.image.type+'"></video>':'<img class="uploaded-media" src="'+b.image.data+'" alt="'+proEsc(b.image.alt||"Uploaded image")+'">';if(b.type==="image")raw='<div class="imageblock">'+tag+'</div>';else{let w=document.createElement("div");w.innerHTML=raw;let target=w.querySelector(".imagebox");if(target)target.innerHTML=tag;else w.insertAdjacentHTML("afterbegin",tag);raw=w.innerHTML}}return raw}
 function renderBuilder(){
  const c=$("#canvas");if(!c)return;c.className="canvas deviceframe "+proDevice+"view";
- c.innerHTML=items.map(b=>'<section class="node '+(selected===b.id?"selected":"")+'" draggable="true" data-id="'+proEsc(b.id)+'" style="'+(b.style||"")+'">'+proNodeHTML(b)+'</section>').join("");
+ c.innerHTML=items.map(b=>'<section class="node '+(selected===b.id?"selected":"")+'" draggable="true" data-id="'+proEsc(b.id)+'" style="'+(b.style||"")+';--motion-duration:'+(b.motionDuration||700)+'ms" data-motion="'+(b.animation==="float"?"hover":(b.animation&&b.animation!=="none"?"load":""))+'" data-effect="'+(b.animation==="zoom"?"zoom":(b.animation==="slide"?"slide":""))+'">'+proNodeHTML(b)+'</section>').join("");
  c.querySelectorAll(".node").forEach(n=>{
   n.querySelectorAll("h1,h2,h3,p,b,span,button,small,a,li").forEach(t=>{t.setAttribute("contenteditable","true");t.setAttribute("spellcheck","false")});
   n.onclick=e=>{e.stopPropagation();if(selected!==n.dataset.id){selected=n.dataset.id;renderBuilder()}};
