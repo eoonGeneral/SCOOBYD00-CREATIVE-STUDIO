@@ -68,7 +68,7 @@ function renderBuilder(){
   $("#animationPro").value=b.animation||"none";
   $("#applyMotionPro").onclick=()=>{proSnapshot();b.animation=$("#animationPro").value;b.motionDuration=Math.max(100,Math.min(5000,+$("#motionDurationPro").value||700));renderBuilder();toast("Animation applied")};
   $("#editText").onfocus=()=>proSnapshot();
-  $("#editText").oninput=e=>{b.edit=e.target.value;let n=c.querySelector('[data-id="'+b.id+'"]'),t=n&&n.querySelector("h1,h2,h3,p,b,button");if(t){t.textContent=e.target.value;b.html=n.innerHTML}}};
+  $("#editText").oninput=e=>{b.edit=e.target.value;let n=c.querySelector('[data-id="'+b.id+'"]'),t=n&&n.querySelector("h1,h2,h3,p,b,button");if(t){t.textContent=e.target.value;b.html=n.innerHTML}};
   $("#pickMedia").onclick=()=>$("#mediaInputPro").click();
   $("#applyStyle").onclick=()=>{proSnapshot();b.textColor=$("#textColor").value;b.bgColor=$("#bgColor").value;b.fontSize=+$("#fontSize").value;b.radius=+$("#radiusPro").value;b.padding=+$("#paddingPro").value;b.opacity=+$("#opacityPro").value;b.style='color:'+b.textColor+';background-color:'+b.bgColor+';font-size:'+b.fontSize+'px;border-radius:'+b.radius+'px;padding:'+b.padding+'px;opacity:'+(b.opacity/100);renderBuilder();toast("Appearance updated")};
   $("#clearStyle").onclick=()=>{proSnapshot();["textColor","bgColor","fontSize","radius","padding","opacity","style"].forEach(k=>delete b[k]);renderBuilder()};
